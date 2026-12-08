@@ -7,7 +7,7 @@ func vehicleAge(year int) int {
 }
 
 func licenseStatus(daysLeft int) (string, bool) {
-	if daysLeft > 0 {
+	if daysLeft >= 0 {
 		return "Valid", true
 	}
 	return "Expired", false
