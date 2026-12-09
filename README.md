@@ -19,9 +19,9 @@ The exercises use vehicle-related examples (plate numbers, mileage, license expi
 | # | Lesson | Topics | Status |
 |---|---|---|---|
 | 01 | [Variables & Functions](./lesson-01-variables-functions) | `var` vs `:=`, basic types, zero values, constants, functions, multiple return values, packages & exported names | ✅ Done |
-| 02 | Flow Control | `if` / `else`, `for` (Go's only loop), `switch`, `defer` | ⏳ Next |
-| 03 | Structs, Slices & Maps | Custom types with `struct`, slices (dynamic arrays), maps (key/value) | 🔜 |
-| 04 | Methods, Pointers & Errors | Methods on structs, pointers (`*`, `&`), the `error` type, `if err != nil` pattern | 🔜 |
+| 02 | [Flow Control](./lesson-02-flow-control) | `if` / `else`, `if` with a short statement, `for` (Go's only loop), `break` / `continue`, `switch` (including the condition-less form) | ✅ Done |
+| 03 | Structs, Slices & Maps | Custom types with `struct`, slices (dynamic arrays), maps (key/value) | ⏳ Next |
+| 04 | Methods, Pointers & Errors | Methods on structs, pointers (`*`, `&`), the `error` type, `if err != nil` pattern, `defer` | 🔜 |
 
 ### Part 2: Intermediate Go
 
@@ -57,6 +57,11 @@ cd go-learning
 go run ./lesson-01-variables-functions/examples/variables
 go run ./lesson-01-variables-functions/examples/functions
 go run ./lesson-01-variables-functions/exercise
+
+go run ./lesson-02-flow-control/examples/if
+go run ./lesson-02-flow-control/examples/for
+go run ./lesson-02-flow-control/examples/switch
+go run ./lesson-02-flow-control/exercise
 ```
 
 > Each runnable program lives in its own folder, because Go allows only one `func main()` per package.
@@ -73,6 +78,18 @@ go run ./lesson-01-variables-functions/exercise
 - Functions can return **multiple values**: `status, ok := licenseStatus(30)`
 - **Capitalized** names are exported (public); lowercase names are package-private
 - Watch boundary values in conditions (`< 0` vs `<= 0`)
+
+**Lesson 02: Flow Control**
+- No parentheses around conditions (`if daysLeft < 0 {`), but the braces are **required**
+- `else` must sit on the same line as the closing `}`
+- `if` can declare a variable that only lives inside it: `if km := 92000; km >= 90000 { ... }` (the same shape as `if err := ...; err != nil`)
+- `for` is the **only** loop: classic three-part, condition-only (Go's `while`), and `for { }` with `break`
+- `continue` skips the rest of the current round
+- `switch` needs **no `break`**: the first matching case runs and then it stops
+- One `case` can match several values: `case "petrol", "hybrid":`
+- A `switch` with no condition replaces a long `if` / `else if` chain: the first `true` case wins, so order matters
+- `go vet ./...` catches mistakes the compiler allows (e.g. a redundant `\n` in `Println`), and `Printf` gives full control over output formatting
+- Test **every** branch (`default` and each `case`), not just the common path
 
 ---
 
