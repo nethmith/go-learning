@@ -20,8 +20,8 @@ The exercises use vehicle-related examples (plate numbers, mileage, license expi
 |---|---|---|---|
 | 01 | [Variables & Functions](./lesson-01-variables-functions) | `var` vs `:=`, basic types, zero values, constants, functions, multiple return values, packages & exported names | ✅ Done |
 | 02 | [Flow Control](./lesson-02-flow-control) | `if` / `else`, `if` with a short statement, `for` (Go's only loop), `break` / `continue`, `switch` (including the condition-less form) | ✅ Done |
-| 03 | Structs, Slices & Maps | Custom types with `struct`, slices (dynamic arrays), maps (key/value) | ⏳ Next |
-| 04 | Methods, Pointers & Errors | Methods on structs, pointers (`*`, `&`), the `error` type, `if err != nil` pattern, `defer` | 🔜 |
+| 03 | [Structs, Slices & Maps](./lesson-03-structs-slices-maps) | Custom types with `struct`, nested structs and slices, `append`, `range`, maps, the "comma ok" lookup pattern, nested loops | ✅ Done |
+| 04 | Methods, Pointers & Errors | Methods on structs, pointers (`*`, `&`), the `error` type, `if err != nil` pattern, `defer` | ⏳ Next |
 
 ### Part 2: Intermediate Go
 
@@ -62,6 +62,11 @@ go run ./lesson-02-flow-control/examples/if
 go run ./lesson-02-flow-control/examples/for
 go run ./lesson-02-flow-control/examples/switch
 go run ./lesson-02-flow-control/exercise
+
+go run ./lesson-03-structs-slices-maps/examples/structs
+go run ./lesson-03-structs-slices-maps/examples/slices
+go run ./lesson-03-structs-slices-maps/examples/maps
+go run ./lesson-03-structs-slices-maps/exercise
 ```
 
 > Each runnable program lives in its own folder, because Go allows only one `func main()` per package.
@@ -90,6 +95,19 @@ go run ./lesson-02-flow-control/exercise
 - A `switch` with no condition replaces a long `if` / `else if` chain: the first `true` case wins, so order matters
 - `go vet ./...` catches mistakes the compiler allows (e.g. a redundant `\n` in `Println`), and `Printf` gives full control over output formatting
 - Test **every** branch (`default` and each `case`), not just the common path
+
+**Lesson 03: Structs, Slices & Maps**
+- `type Vehicle struct { ... }` only defines the *shape*; `Vehicle{Brand: "Toyota"}` creates an actual value. Fields are read and changed with a dot: `v.Brand`
+- Unset struct fields get their **zero value**, and assigning a struct (`v3 := v1`) makes an independent **copy**
+- Struct fields can be slices, so structs, slices and maps nest: `map[string]Vehicle` where each `Vehicle` has `Documents []Document`
+- `[]T` is a slice (ordered list, indexed from 0); `append` **returns** the new slice, so always write `s = append(s, x)`
+- `for i, d := range s` gives the index and a **copy** of each element; use `_` to ignore the index, and `s[i].Field` to change the real element
+- `map[K]V` looks things up by key; `delete(m, key)` removes one; `range` over a map has **random order**
+- A missing key returns the zero value, not an error: use the **comma ok** pattern, `v, ok := m[key]`
+- Writing to a `nil` map crashes; create maps with `make` or a literal
+- Struct values inside a map can't be changed in place: **copy out, change, put back** (`car := m[k]; car.Mileage += 500; m[k] = car`)
+- Composite literals must sit **inside** the braces of the map or slice they belong to, and `:=` only works inside a function
+- Nested loops (`for plate, v := range vehicles` then `for _, d := range v.Documents`) are how to check every document of every vehicle
 
 ---
 
