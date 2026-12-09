@@ -33,7 +33,8 @@ func main() {
 		fmt.Printf("%d days → %s\n", daysLeft, reminderLevel(daysLeft))
 	}
 
-	fmt.Println("\nFuel type service intervals:", serviceInterval("petrol"), serviceInterval("diesel"), serviceInterval("electric"), "\n")
+	fmt.Println("\nFuel type service intervals:", serviceInterval("petrol"), serviceInterval("diesel"), serviceInterval("electric"))
+	fmt.Println()
 
 	currentKm := 83500
 	interval := 5000
