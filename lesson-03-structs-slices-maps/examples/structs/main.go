@@ -7,7 +7,7 @@ type Vehicle struct {
 	Brand       string
 	Model       string
 	Year        int
-	Mileage     int
+	Mileage     float64
 }
 
 func main() {
