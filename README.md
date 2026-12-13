@@ -21,7 +21,9 @@ The exercises use vehicle-related examples (plate numbers, mileage, license expi
 | 01 | [Variables & Functions](./lesson-01-variables-functions) | `var` vs `:=`, basic types, zero values, constants, functions, multiple return values, packages & exported names | ✅ Done |
 | 02 | [Flow Control](./lesson-02-flow-control) | `if` / `else`, `if` with a short statement, `for` (Go's only loop), `break` / `continue`, `switch` (including the condition-less form) | ✅ Done |
 | 03 | [Structs, Slices & Maps](./lesson-03-structs-slices-maps) | Custom types with `struct`, nested structs and slices, `append`, `range`, maps, the "comma ok" lookup pattern, nested loops | ✅ Done |
-| 04 | Methods, Pointers & Errors | Methods on structs, pointers (`*`, `&`), the `error` type, `if err != nil` pattern, `defer` | ⏳ Next |
+| 04 | [Methods, Pointers & Errors](./lesson-04-methods-pointers-errors) | Methods on structs, value vs pointer receivers, pointers (`*`, `&`), the `error` type, `if err != nil`, sentinel errors with `errors.Is` and `%w`, `defer` | ✅ Done |
+
+> Next: start the **Vehicle Care** project. The Part 2 topics are learned inside it, when the project needs them.
 
 ### Part 2: Intermediate Go
 
@@ -67,6 +69,14 @@ go run ./lesson-03-structs-slices-maps/examples/structs
 go run ./lesson-03-structs-slices-maps/examples/slices
 go run ./lesson-03-structs-slices-maps/examples/maps
 go run ./lesson-03-structs-slices-maps/exercise
+
+go run ./lesson-04-methods-pointers-errors/examples/methods
+go run ./lesson-04-methods-pointers-errors/examples/pointers
+go run ./lesson-04-methods-pointers-errors/examples/errors
+go run ./lesson-04-methods-pointers-errors/examples/error
+go run ./lesson-04-methods-pointers-errors/examples/defer
+go run ./lesson-04-methods-pointers-errors/exercise
+go run ./lesson-04-methods-pointers-errors/exercise-b
 ```
 
 > Each runnable program lives in its own folder, because Go allows only one `func main()` per package.
@@ -108,6 +118,20 @@ go run ./lesson-03-structs-slices-maps/exercise
 - Struct values inside a map can't be changed in place: **copy out, change, put back** (`car := m[k]; car.Mileage += 500; m[k] = car`)
 - Composite literals must sit **inside** the braces of the map or slice they belong to, and `:=` only works inside a function
 - Nested loops (`for plate, v := range vehicles` then `for _, d := range v.Documents`) are how to check every document of every vehicle
+
+**Lesson 04: Methods, Pointers & Errors**
+- A **method** is a function that belongs to a type: `func (d Document) IsExpired() bool` is called as `d.IsExpired()`
+- Passing a struct to a function (or using a value receiver) hands over a **copy**, so changes are lost
+- A **pointer** holds the address of the original: `&car` takes the address, `*Vehicle` is the type "pointer to Vehicle"
+- Use a **pointer receiver** (`func (v *Vehicle) AddMileage(...)`) when the method must change the original; a value receiver is fine for read-only methods
+- Fields are read through a pointer with a plain dot (`v.Mileage`); Go follows the pointer automatically
+- `map[string]*Vehicle` lets you change a vehicle in place (`vehicles[k].Mileage += 500`), with no copy-out and put-back
+- Go has **no try/catch**: a function that can fail returns `(result, error)`, and `nil` means no error
+- Check `if err != nil` **immediately** after the call, and `return` before using the result (it can be `nil` and crash)
+- `errors.New` makes a simple error, `fmt.Errorf` builds one with values, and `%w` **wraps** another error so `errors.Is(err, ErrNotFound)` can still find it
+- Name package-level sentinel errors `ErrSomething`
+- `defer` runs a call when the surrounding function returns; several defers run last-in, first-out
+- Return the condition itself instead of an `if`: `return d.DaysLeft < 0`
 
 ---
 
